@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamza Ali</title>
+<meta name="description" content="Hamza Ali, junior software developer and frontend developer in Cape Town. React, TypeScript, Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal developer site, confident and calm
+   IDEA a postcard from Cape Town at dusk, where the work is built
+   PICTURE layered Table Mountain scene across the hero, city lights at its foot; a drawn browser window of the marketplace project
+   COLOUR cobalt sky #1f3fd1, white ground, ink #0f1733, coral accent #ff6b4a for actions
+   TYPE Outfit 800 for names and titles, Inter for text
+   LAYOUT laptop: name top-left of the sky, mountain filling the lower hero; sections in two columns. phone: stacked, mountain shorter */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#0f1733,#eef1ff);--soft:light-dark(#4a5375,#aab2d6);--line:light-dark(#e1e5f2,#232b4d);--panel:light-dark(#f4f6fd,#121a38);--sky1:light-dark(#1f3fd1,#0d1640);--sky2:light-dark(#6f8cff,#2a3a8f);--coral:#ff6b4a;--coralink:light-dark(#c73a1c,#ff8a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,46px);font-weight:800;margin-bottom:28px}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:var(--sky1);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+nav .me{font:700 19px Outfit,sans-serif;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 4px;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-block;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15px}
+nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.16)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 100%);color:#fff;position:relative}
+.hero .txt{padding:clamp(40px,6vw,84px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(56px,10vw,124px);font-weight:800;letter-spacing:-.035em}
+.hero .role{font:600 clamp(20px,2.4vw,28px)/1.2 Outfit,sans-serif;margin:14px 0 16px;color:#dfe5ff}
+.hero .lead{font-size:17px;max-width:54ch;color:#eef1ff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.main{background:var(--coral);color:#1a0b06}
+.btn.main:hover{background:#ff8466}
+.btn.ghost{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn svg{width:18px;height:18px;flex:none}
+.scene{display:block;width:100%;height:clamp(200px,30vw,380px);margin-top:-10px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.facts{display:grid;gap:14px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.fact b{display:block;font:800 30px/1.1 Outfit,sans-serif}
+.fact span{color:var(--soft);font-size:15px}
+.job{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 40px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{font:600 15px Inter,sans-serif;color:var(--soft);white-space:nowrap;padding-top:4px;min-width:9.5em}
+.job .org{color:var(--coralink);font-weight:600;margin:4px 0 12px}
+ul.pts{margin:0;padding-left:20px}
+ul.pts li{margin-bottom:8px;max-width:70ch}
+.proj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.win{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg);box-shadow:0 18px 40px -24px rgba(15,23,51,.45)}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar .url{margin-left:10px;flex:1;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop{padding:16px}
+.search{display:flex;align-items:center;gap:10px;border:2px solid var(--sky1);border-radius:10px;padding:9px 12px;font-size:15px}
+.search svg{width:18px;height:18px;flex:none;color:var(--soft)}
+.search .cur{display:inline-block;width:2px;height:18px;background:var(--ink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{font-size:13px;color:var(--soft);margin:8px 2px 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+.card .ph{height:84px;display:grid;place-items:center}
+.card .ph svg{width:46px;height:46px}
+.card .in{padding:8px 10px}
+.card b{display:block;font-size:14px;line-height:1.25}
+.card .v{color:var(--soft)}
+.card .pr{font-weight:600;white-space:nowrap}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px;padding:0;list-style:none}
+.chips li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500}
+.lnk{font-weight:600;color:var(--coralink);text-underline-offset:3px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sk h3{font-size:18px;margin-bottom:12px}
+.sk ul{list-style:none;margin:0;padding:0}
+.sk li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.sk li:first-child{border-top:0}
+.comp{margin-top:28px}
+.comp h3{margin-bottom:12px}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.item{padding:18px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .meta{color:var(--soft);font-size:15px;margin-top:6px}
+.badge{display:inline-block;margin-top:10px;background:var(--coral);color:#1a0b06;font-weight:600;font-size:14px;border-radius:6px;padding:3px 10px}
+.contact{background:var(--sky1);color:#fff;border-top:0!important}
+.contact h2{font-size:clamp(36px,5vw,60px)}
+.contact p{color:#e3e8ff}
+.mail{font:700 clamp(20px,3vw,32px) Outfit,sans-serif;overflow-wrap:anywhere;text-decoration-thickness:2px;text-underline-offset:5px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.small{font-size:15px;color:#cfd7ff}
+footer{background:var(--sky1);color:#cfd7ff;font-size:14px;padding:18px max(5vw,16px) 28px;border-top:1px solid rgba(255,255,255,.18)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:1000px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.two,.proj,.edu,.cgrid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:nth-child(3){display:none}nav ul a{padding:8px 9px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.search .cur{animation:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Hamza Ali</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap txt">
+    <h1>Hamza Ali</h1>
+    <p class="role">Junior software developer, frontend focused</p>
+    <p class="lead">I build web applications with React, TypeScript and Node.js, and I enjoy tracing a bug from the screen all the way to the server. Based in Cape Town, open to remote and international roles.</p>
+    <div class="btns">
+      <a class="btn main" href="#project">See my project</a>
+      <a class="btn ghost" href="https://github.com/Hamza705-max" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/hamza-abdirizak58" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn</a>
+    </div>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Table Mountain above Cape Town at dusk"></svg>
+</header>
+
+<main>
+<section class="band" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>From requirements to working features</h2>
+      <p>I'm a junior software developer with a Bachelor of Information Technology in Business Systems from Rosebank International, completed with distinction. I spent nine months as a software developer intern in an Agile team, building and maintaining React and Node.js web applications.</p>
+      <p>What I'm best at is troubleshooting: following an issue across frontend and backend components until I find its root cause, then fixing it in a way that keeps the system stable and the user experience smooth. I also like the step before the code, turning business requirements into something a team can build.</p>
+      <p>I'm looking for a developer role where I can keep growing, including employer-sponsored positions abroad.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Distinction</b><span>BIT in Business Systems, 2025</span></div>
+      <div class="fact"><b>9 months</b><span>Agile internship, React and Node.js</span></div>
+      <div class="fact"><b>Cape Town</b><span>Open to remote and international work</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="when">Mar 2025 – Nov 2025</div>
+      <div>
+        <h3>Software developer intern</h3>
+        <div class="org">Black Horn Labs</div>
+        <ul class="pts">
+          <li>Built and maintained web applications using React and Node.js within an Agile development team.</li>
+          <li>Analysed and troubleshot application issues, tracing root causes across frontend and backend components to support system stability and the user experience.</li>
+          <li>Worked across the stack to understand how business-facing requirements translate into technical solutions.</li>
+          <li>Applied secure coding practices and vulnerability awareness when developing and maintaining features.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">Jan 2023 – Dec 2024</div>
+      <div>
+        <h3>Cashier</h3>
+        <div class="org">One Stop Cash &amp; Carry</div>
+        <ul class="pts">
+          <li>Processed cash, card and mobile payments accurately in a high-volume retail environment.</li>
+          <li>Helped customers with purchases, returns and product questions, resolving issues while keeping service quality high.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="project">
+  <div class="wrap">
+    <h2>Selected project</h2>
+    <div class="proj">
+      <div>
+        <div class="win" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span class="url">marketplace.local/search?q=headphones</span></div>
+          <div class="shop">
+            <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>headphones<span class="cur"></span></span></div>
+            <div class="hint">24 results from 6 vendors, sorted by relevance</div>
+            <div class="grid" id="cards"></div>
+          </div>
+        </div>
+        <p class="note">Illustration of the marketplace's search page, not a screenshot. Products and vendors are sample data.</p>
+      </div>
+      <div>
+        <h3 style="font-size:28px;margin-bottom:12px">Multi-vendor e-commerce marketplace</h3>
+        <p>A full-stack marketplace where several vendors sell from one storefront, combining product management, search and a content management system.</p>
+        <ul class="pts">
+          <li>Built product search with Meilisearch so shoppers can find items quickly across every vendor's catalogue.</li>
+          <li>Built the responsive frontend with React and Tailwind CSS and connected it to a Node.js backend.</li>
+          <li>Used Payload CMS on MongoDB to manage products and content.</li>
+        </ul>
+        <ul class="chips" aria-label="Technologies">
+          <li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Node.js</li><li>Payload CMS</li><li>MongoDB</li><li>Meilisearch</li>
+        </ul>
+        <a class="lnk" href="https://github.com/Hamza705-max" target="_blank" rel="noopener">Source code on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="sk"><h3>Languages</h3><ul><li>JavaScript (ES6+)</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li></ul></div>
+      <div class="sk"><h3>Frameworks and libraries</h3><ul><li>React</li><li>Next.js</li><li>Node.js</li><li>Tailwind CSS</li></ul></div>
+      <div class="sk"><h3>Data and APIs</h3><ul><li>REST API integration</li><li>MongoDB</li><li>Meilisearch</li><li>Payload CMS</li></ul></div>
+      <div class="sk"><h3>Tools and ways of working</h3><ul><li>Git</li><li>GitHub</li><li>Agile and Scrum</li></ul></div>
+    </div>
+    <div class="comp">
+      <h3>Core competencies</h3>
+      <ul class="chips">
+        <li>Frontend development</li><li>Backend integration</li><li>Application troubleshooting</li><li>Root cause investigation</li><li>REST API integration</li><li>Agile collaboration</li><li>Secure coding awareness</li><li>User experience awareness</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap edu">
+    <div>
+      <h2>Education</h2>
+      <div class="item">
+        <h3>Bachelor of Information Technology in Business Systems</h3>
+        <div class="meta">Rosebank International, Cape Town, Feb 2023 – Dec 2025</div>
+        <span class="badge">Passed with distinction</span>
+      </div>
+    </div>
+    <div>
+      <h2>Certifications</h2>
+      <div class="item"><h3>Networking Basics</h3><div class="meta">Cisco, Jan 2026</div></div>
+      <div class="item"><h3>Getting Started with Cisco Packet Tracer</h3><div class="meta">Cisco, Nov 2025</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Let's build something</h2>
+      <p>I'm open to junior developer and frontend roles, remote or on site, in South Africa or abroad. The quickest way to reach me is email.</p>
+      <a class="mail" href="mailto:hamzaabdirizak58@gmail.com">hamzaabdirizak58@gmail.com</a>
+      <div class="btns">
+        <button class="btn main" id="copy" type="button">Copy email</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/hamza-abdirizak58" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/Hamza705-max" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="small">
+      <p>Work authorisation: happy to discuss, depending on location and role.</p>
+      <p>References available on request.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Hamza Ali</span><span>Cape Town, South Africa</span></div></footer>
+
+<script>
+{
+  const products=[
+    {n:'Studio wireless headphones',v:'SoundHub',p:'R 1 299',c:'#dfe6ff',k:'#1f3fd1'},
+    {n:'Sport earbuds',v:'FitGear',p:'R 649',c:'#ffe1d9',k:'#d2462a'},
+    {n:'Kids safe headphones',v:'Little Tech',p:'R 399',c:'#fff1c9',k:'#b07a00'}
+  ];
+  const icon=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="${k}" stroke-width="4" stroke-linecap="round"><path d="M8 30v-6a16 16 0 0 1 32 0v6"/><rect x="6" y="28" width="9" height="13" rx="3" fill="${k}"/><rect x="33" y="28" width="9" height="13" rx="3" fill="${k}"/></svg>`;
+  document.getElementById('cards').innerHTML=products.map(x=>`<div class="card"><div class="ph" style="background:${x.c}">${icon(x.k)}</div><div class="in"><b>${x.n}</b><span class="v">${x.v}</span><div class="pr">${x.p}</div></div></div>`).join('');
+
+  // Table Mountain scene, drawn once into a fixed viewBox
+  const s=document.getElementById('scene');
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  let lights='';
+  for(let i=0;i<170;i++){const x=rnd()*1440,y=340+rnd()*38,w=2+rnd()*3;lights+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${w.toFixed(1)}" rx="1" fill="${rnd()>.3?'#ffd58a':'#ff9b7d'}" opacity="${(.55+rnd()*.45).toFixed(2)}"/>`}
+  let stars='';
+  for(let i=0;i<40;i++){stars+=`<circle cx="${(rnd()*1440).toFixed(0)}" cy="${(rnd()*150).toFixed(0)}" r="${(.8+rnd()*1.2).toFixed(1)}" fill="#fff" opacity="${(.25+rnd()*.5).toFixed(2)}"/>`}
+  s.innerHTML=`
+  <defs>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3550c9"/><stop offset="1" stop-color="#1a2a7a"/></linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22348f"/><stop offset="1" stop-color="#121c55"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1744"/><stop offset="1" stop-color="#090f30"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb08f"/><stop offset=".55" stop-color="#ff6b4a" stop-opacity=".9"/><stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/></radialGradient>
+  </defs>
+  ${stars}
+  <circle cx="1120" cy="210" r="120" fill="url(#sun)" opacity=".85"/>
+  <circle cx="1120" cy="210" r="34" fill="#ffc7ad"/>
+  <path d="M0 300 C120 270 220 250 330 262 C420 272 470 240 560 246 L900 250 C1000 240 1080 262 1180 252 C1280 244 1360 262 1440 256 L1440 400 L0 400Z" fill="#5a6fd8" opacity=".55"/>
+  <path d="M0 336 L90 322 C150 300 190 230 250 196 C290 174 320 150 352 138 L372 132 L1010 128 L1040 136 C1080 150 1110 188 1150 226 C1180 254 1210 262 1240 258 C1262 228 1282 196 1310 190 C1336 186 1352 214 1372 244 C1395 280 1420 300 1440 306 L1440 400 L0 400Z" fill="url(#m1)"/>
+  <path d="M372 132 L1010 128 L1040 136 L360 138Z" fill="#8fa3ff" opacity=".7"/>
+  <path d="M352 138 C320 150 290 174 250 196 C190 230 150 300 90 322 L0 336 L0 400 L420 400 C390 330 380 230 372 132Z" fill="#14205f" opacity=".55"/>
+  <path d="M1040 136 C1080 150 1110 188 1150 226 C1180 254 1210 262 1240 258 L1240 400 L1060 400 C1070 320 1060 210 1040 136Z" fill="#14205f" opacity=".35"/>
+  <path d="M1310 190 C1336 186 1352 214 1372 244 L1350 250 C1340 225 1325 200 1310 190Z" fill="#8fa3ff" opacity=".5"/>
+  <path d="M0 362 C200 344 420 352 640 340 C860 330 1100 350 1440 338 L1440 400 L0 400Z" fill="url(#m2)"/>
+  ${lights}
+  <rect x="0" y="384" width="1440" height="16" fill="url(#sea)"/>
+  <path d="M0 386 H1440" stroke="#ffb08f" stroke-opacity=".35" stroke-width="1.5"/>`;
+
+  const btn=document.getElementById('copy');
+  btn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('hamzaabdirizak58@gmail.com');btn.textContent='Copied'}
+    catch(e){btn.textContent='Select the address above to copy'}
+    setTimeout(()=>{btn.textContent='Copy email'},2200);
+  });
+}
+</script>
+</body>
+</html>
