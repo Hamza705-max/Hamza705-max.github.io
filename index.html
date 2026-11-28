@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hamza Ali</title>
-<meta name="description" content="Hamza Ali, junior software developer and frontend developer in Cape Town. React, TypeScript, Node.js.">
+<title>Hamza Abdirizak | Business Systems Analyst</title>
+<meta name="description" content="Hamza Abdirizak, Business Systems Analyst in Cape Town. Requirements, process mapping, SQL and a developer's toolkit. Open to relocating to Canada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a personal developer site, confident and calm
    IDEA a postcard from Cape Town at dusk, where the work is built
-   PICTURE layered Table Mountain scene across the hero, city lights at its foot; a drawn browser window of the marketplace project
+   PICTURE layered Table Mountain scene across the hero, city lights at its foot; a drawn browser window of ShelfWatch's low-stock queue
    COLOUR cobalt sky #1f3fd1, white ground, ink #0f1733, coral accent #ff6b4a for actions
    TYPE Outfit 800 for names and titles, Inter for text
    LAYOUT laptop: name top-left of the sky, mountain filling the lower hero; sections in two columns. phone: stacked, mountain shorter */
@@ -81,6 +81,16 @@ ul.pts li{margin-bottom:8px;max-width:70ch}
 .card .v{color:var(--soft)}
 .card .pr{font-weight:600;white-space:nowrap}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
+#project .proj{align-items:start}
+@media(min-width:821px){#project .proj>div:first-child{position:sticky;top:90px}}
+.stock{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.row b{font-weight:600}
+.row .q{color:var(--soft);white-space:nowrap}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.out{background:#ffe1d9;color:#a3300f}.tag.low{background:#fff1c9;color:#7a5400}.tag.ok{background:#dcf5e3;color:#1d6b35}
+h4{font:700 16px Outfit,Inter,sans-serif;margin:18px 0 6px;color:var(--coralink)}
+.story{font-style:italic}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px;padding:0;list-style:none}
 .chips li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500}
 .lnk{font-weight:600;color:var(--coralink);text-underline-offset:3px}
@@ -114,11 +124,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <body>
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="me" href="#top">Hamza Ali</a>
+    <a class="me" href="#top">Hamza Abdirizak</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#project">Project</a></li>
+      <li><a href="#project">Case study</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -127,11 +137,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <header class="hero" id="top">
   <div class="wrap txt">
-    <h1>Hamza Ali</h1>
-    <p class="role">Junior software developer, frontend focused</p>
-    <p class="lead">I build web applications with React, TypeScript and Node.js, and I enjoy tracing a bug from the screen all the way to the server. Based in Cape Town, open to remote and international roles.</p>
+    <h1>Hamza Abdirizak</h1>
+    <p class="role">Business Systems Analyst. Business problems in, working systems out.</p>
+    <p class="lead">I turn messy business requirements into clear specs, and I can build the solution too. Based in Cape Town, open to relocating to Canada.</p>
     <div class="btns">
-      <a class="btn main" href="#project">See my project</a>
+      <a class="btn main" href="#project">See my case study</a>
       <a class="btn ghost" href="https://github.com/Hamza705-max" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
         GitHub</a>
@@ -147,15 +157,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="band" id="about">
   <div class="wrap two">
     <div>
-      <h2>From requirements to working features</h2>
-      <p>I'm a junior software developer with a Bachelor of Information Technology in Business Systems from Rosebank International, completed with distinction. I spent nine months as a software developer intern in an Agile team, building and maintaining React and Node.js web applications.</p>
-      <p>What I'm best at is troubleshooting: following an issue across frontend and backend components until I find its root cause, then fixing it in a way that keeps the system stable and the user experience smooth. I also like the step before the code, turning business requirements into something a team can build.</p>
-      <p>I'm looking for a developer role where I can keep growing, including employer-sponsored positions abroad.</p>
+      <h2>Where business meets technology</h2>
+      <p>I'm a Business Systems Analyst with a Bachelor of Information Technology in Business Systems from Rosebank International, completed with distinction.</p>
+      <p>In a family FMCG wholesale business I handle supplier ordering, IT support, and sales and marketing, so I see firsthand where the processes and systems of small businesses break down. As a software developer intern in an Agile team, I learned how requirements become working features, and what goes wrong when they're unclear.</p>
+      <p>My approach is simple. Understand the problem properly, lay out several possible solutions, then recommend the one that best fits the business. I'm comfortable gathering requirements from stakeholders, mapping processes, analysing data in SQL and Excel, and working directly with developers to deliver.</p>
+      <p>I'm looking for a Business Systems Analyst role, and I'm open to relocating to Canada.</p>
     </div>
     <div class="facts">
       <div class="fact"><b>Distinction</b><span>BIT in Business Systems, 2025</span></div>
-      <div class="fact"><b>9 months</b><span>Agile internship, React and Node.js</span></div>
-      <div class="fact"><b>Cape Town</b><span>Open to remote and international work</span></div>
+      <div class="fact"><b>Business + tech</b><span>Wholesale operations and a 9-month Agile development internship</span></div>
+      <div class="fact"><b>Cape Town → Canada</b><span>Open to relocation and international roles</span></div>
     </div>
   </div>
 </section>
@@ -164,15 +175,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="wrap">
     <h2>Experience</h2>
     <div class="job">
+      <div class="when">2025 – Present</div>
+      <div>
+        <h3>Operations, IT &amp; Sales</h3>
+        <div class="org">One Stop Cash &amp; Carry, Cape Town · family FMCG wholesale business</div>
+        <ul class="pts">
+          <li>Manage supplier ordering and stock replenishment for a wholesale business serving small retail shops.</li>
+          <li>Provide first-line IT support, troubleshooting computer and system issues so daily operations keep running.</li>
+          <li>Lead sales and marketing, and negotiate with retail customers.</li>
+          <li>Identify operational problems, such as shops' poor stock visibility and difficulty comparing supplier prices, and design tools to address them (see ShelfWatch).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
       <div class="when">Mar 2025 – Nov 2025</div>
       <div>
         <h3>Software developer intern</h3>
         <div class="org">Black Horn Labs</div>
         <ul class="pts">
-          <li>Built and maintained web applications using React and Node.js within an Agile development team.</li>
-          <li>Analysed and troubleshot application issues, tracing root causes across frontend and backend components to support system stability and the user experience.</li>
-          <li>Worked across the stack to understand how business-facing requirements translate into technical solutions.</li>
-          <li>Applied secure coding practices and vulnerability awareness when developing and maintaining features.</li>
+          <li>Worked in an Agile team, translating business-facing requirements into React and Node.js features.</li>
+          <li>Took part in Scrum ceremonies (sprint planning, stand-ups and reviews) and tracked work in Jira.</li>
+          <li>Traced application issues to their root cause across frontend and backend, protecting system stability and the user experience.</li>
+          <li>Applied secure coding practices when building and maintaining features.</li>
         </ul>
       </div>
     </div>
@@ -180,10 +204,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="when">Jan 2023 – Dec 2024</div>
       <div>
         <h3>Cashier</h3>
-        <div class="org">One Stop Cash &amp; Carry</div>
+        <div class="org">One Stop Cash &amp; Carry, Cape Town · promoted to Operations, IT &amp; Sales</div>
         <ul class="pts">
-          <li>Processed cash, card and mobile payments accurately in a high-volume retail environment.</li>
-          <li>Helped customers with purchases, returns and product questions, resolving issues while keeping service quality high.</li>
+          <li>Processed cash, card and mobile payments accurately in a high-volume wholesale environment.</li>
+          <li>Resolved customer queries and returns, building a front-line understanding of retail operations.</li>
         </ul>
       </div>
     </div>
@@ -192,31 +216,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section class="band" id="project">
   <div class="wrap">
-    <h2>Selected project</h2>
+    <h2>Case study: ShelfWatch</h2>
     <div class="proj">
       <div>
         <div class="win" aria-hidden="true">
-          <div class="bar"><i></i><i></i><i></i><span class="url">marketplace.local/search?q=headphones</span></div>
+          <div class="bar"><i></i><i></i><i></i><span class="url">shelfwatch · low-stock alerts</span></div>
           <div class="shop">
-            <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>headphones<span class="cur"></span></span></div>
-            <div class="hint">24 results from 6 vendors, sorted by relevance</div>
-            <div class="grid" id="cards"></div>
+            <div class="hint" style="margin-top:0">Restock estimate = stock ÷ average daily sales</div>
+            <div class="stock" id="stock"></div>
           </div>
         </div>
-        <p class="note">Illustration of the marketplace's search page, not a screenshot. Products and vendors are sample data.</p>
+        <p class="note">Illustration of ShelfWatch's alert queue, not a screenshot. Products and figures are sample data.</p>
       </div>
       <div>
-        <h3 style="font-size:28px;margin-bottom:12px">Multi-vendor e-commerce marketplace</h3>
-        <p>A full-stack marketplace where several vendors sell from one storefront, combining product management, search and a content management system.</p>
+        <h3 style="font-size:28px;margin-bottom:12px">Stock tracking for small shops</h3>
+        <h4>The problem</h4>
+        <p>Small retail shops, many of them customers of our wholesale business, often run out of fast-selling items or over-order slow ones. Most track stock on paper or from memory, so they can't easily see what's running low or when to reorder.</p>
+        <h4>Requirements I defined</h4>
         <ul class="pts">
-          <li>Built product search with Meilisearch so shoppers can find items quickly across every vendor's catalogue.</li>
-          <li>Built the responsive frontend with React and Tailwind CSS and connected it to a Node.js backend.</li>
-          <li>Used Payload CMS on MongoDB to manage products and content.</li>
+          <li>See every product's stock level at a glance, with alerts for low and out-of-stock items.</li>
+          <li>Know which items sell fastest, and get a simple estimate of when to restock.</li>
+          <li>Work on a phone, because most shop owners don't use a laptop, with no accounts or complex setup.</li>
         </ul>
+        <h4>Sample user story</h4>
+        <p class="story">As a shop owner, I want a restock estimate, so that I don't tie up cash in slow-moving stock.</p>
+        <h4>The solution</h4>
+        <p>A responsive web app with a dashboard, product management, a low-stock alert queue, sales analytics and CSV export, so shops can share stock lists with their supplier. Restock predictions are simple enough for any shop owner to trust.</p>
+        <h4>Next step</h4>
+        <p>Pilot with 3 customer shops, then add a database and accounts so data syncs across devices, and let shops send a restock order straight to their wholesaler.</p>
         <ul class="chips" aria-label="Technologies">
-          <li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Node.js</li><li>Payload CMS</li><li>MongoDB</li><li>Meilisearch</li>
+          <li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Radix UI</li><li>Recharts</li>
         </ul>
-        <a class="lnk" href="https://github.com/Hamza705-max" target="_blank" rel="noopener">Source code on GitHub</a>
+        <a class="lnk" href="https://github.com/Hamza705-max/shelfwatch" target="_blank" rel="noopener">Source code on GitHub</a>
       </div>
     </div>
   </div>
@@ -226,15 +257,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="wrap">
     <h2>Skills</h2>
     <div class="skills">
-      <div class="sk"><h3>Languages</h3><ul><li>JavaScript (ES6+)</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li></ul></div>
-      <div class="sk"><h3>Frameworks and libraries</h3><ul><li>React</li><li>Next.js</li><li>Node.js</li><li>Tailwind CSS</li></ul></div>
-      <div class="sk"><h3>Data and APIs</h3><ul><li>REST API integration</li><li>MongoDB</li><li>Meilisearch</li><li>Payload CMS</li></ul></div>
-      <div class="sk"><h3>Tools and ways of working</h3><ul><li>Git</li><li>GitHub</li><li>Agile and Scrum</li></ul></div>
+      <div class="sk"><h3>Business analysis</h3><ul><li>Requirements gathering and documentation</li><li>User stories and acceptance criteria</li><li>Process mapping (BPMN, flowcharts)</li><li>Stakeholder communication</li></ul></div>
+      <div class="sk"><h3>Data</h3><ul><li>SQL (queries, joins, reporting)</li><li>Excel</li><li>MongoDB</li><li>CSV and reporting</li></ul></div>
+      <div class="sk"><h3>Technical</h3><ul><li>JavaScript and TypeScript</li><li>Java</li><li>React, Next.js, Node.js</li><li>REST APIs</li><li>Networking basics (Cisco)</li></ul></div>
+      <div class="sk"><h3>Ways of working</h3><ul><li>Agile and Scrum</li><li>Jira</li><li>Git and GitHub</li><li>Root cause analysis</li></ul></div>
     </div>
     <div class="comp">
       <h3>Core competencies</h3>
       <ul class="chips">
-        <li>Frontend development</li><li>Backend integration</li><li>Application troubleshooting</li><li>Root cause investigation</li><li>REST API integration</li><li>Agile collaboration</li><li>Secure coding awareness</li><li>User experience awareness</li>
+        <li>Business process analysis</li><li>Problem solving and solution evaluation</li><li>Requirements to specs</li><li>Working with developers</li><li>IT troubleshooting</li><li>Negotiation</li>
+      </ul>
+      <h3 style="margin-top:20px">Languages</h3>
+      <ul class="chips">
+        <li>English</li><li>Somali</li><li>Swahili</li><li>Arabic (basic)</li>
       </ul>
     </div>
   </div>
@@ -261,8 +296,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="band contact" id="contact">
   <div class="wrap cgrid">
     <div>
-      <h2>Let's build something</h2>
-      <p>I'm open to junior developer and frontend roles, remote or on site, in South Africa or abroad. The quickest way to reach me is email.</p>
+      <h2>Let's solve something</h2>
+      <p>I'm looking for Business Systems Analyst roles. I'm open to relocating to Canada, and to remote or international work. The quickest way to reach me is email.</p>
       <a class="mail" href="mailto:hamzaabdirizak58@gmail.com">hamzaabdirizak58@gmail.com</a>
       <div class="btns">
         <button class="btn main" id="copy" type="button">Copy email</button>
@@ -271,24 +306,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       </div>
     </div>
     <div class="small">
-      <p>Work authorisation: happy to discuss, depending on location and role.</p>
+      <p>Work authorisation: open to employer-sponsored positions in Canada and other countries.</p>
       <p>References available on request.</p>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Hamza Ali</span><span>Cape Town, South Africa</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Hamza Abdirizak</span><span>Cape Town, South Africa</span></div></footer>
 
 <script>
 {
-  const products=[
-    {n:'Studio wireless headphones',v:'SoundHub',p:'R 1 299',c:'#dfe6ff',k:'#1f3fd1'},
-    {n:'Sport earbuds',v:'FitGear',p:'R 649',c:'#ffe1d9',k:'#d2462a'},
-    {n:'Kids safe headphones',v:'Little Tech',p:'R 399',c:'#fff1c9',k:'#b07a00'}
+  const items=[
+    {n:'White sugar 2 kg',q:0,d:9},
+    {n:'Maize meal 5 kg',q:6,d:3},
+    {n:'Nappies, size 4',q:4,d:1},
+    {n:'Cooking oil 2 L',q:18,d:2},
+    {n:'Chips, assorted',q:60,d:6}
   ];
-  const icon=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="${k}" stroke-width="4" stroke-linecap="round"><path d="M8 30v-6a16 16 0 0 1 32 0v6"/><rect x="6" y="28" width="9" height="13" rx="3" fill="${k}"/><rect x="33" y="28" width="9" height="13" rx="3" fill="${k}"/></svg>`;
-  document.getElementById('cards').innerHTML=products.map(x=>`<div class="card"><div class="ph" style="background:${x.c}">${icon(x.k)}</div><div class="in"><b>${x.n}</b><span class="v">${x.v}</span><div class="pr">${x.p}</div></div></div>`).join('');
+  document.getElementById('stock').innerHTML=items.map(x=>{const days=x.q/x.d;const t=x.q===0?['out','Out of stock']:days<=4?['low',`${Math.round(days)} days left`]:['ok',`${Math.round(days)} days left`];return `<div class="row"><b>${x.n}</b><span class="q">${x.q} in stock</span><span class="tag ${t[0]}">${t[1]}</span></div>`}).join('');
 
   // Table Mountain scene, drawn once into a fixed viewBox
   const s=document.getElementById('scene');
