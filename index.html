@@ -41,6 +41,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
 .hero h1{font-size:clamp(56px,10vw,124px);font-weight:800;letter-spacing:-.035em}
 .hero .role{font:600 clamp(20px,2.4vw,28px)/1.2 Outfit,sans-serif;margin:14px 0 16px;color:#dfe5ff}
 .hero .lead{font-size:17px;max-width:54ch;color:#eef1ff}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:center}
+.face{display:block;width:clamp(180px,22vw,280px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 18px 40px -16px rgba(9,15,48,.6)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.main{background:var(--coral);color:#1a0b06}
@@ -115,7 +117,7 @@ h4{font:700 16px Outfit,Inter,sans-serif;margin:18px 0 6px;color:var(--coralink)
 footer{background:var(--sky1);color:#cfd7ff;font-size:14px;padding:18px max(5vw,16px) 28px;border-top:1px solid rgba(255,255,255,.18)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:1000px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.two,.proj,.edu,.cgrid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.face{order:-1;width:150px}.two,.proj,.edu,.cgrid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.phone{max-width:240px}.facts{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:nth-child(3){display:none}nav ul a{padding:8px 9px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.search .cur{animation:none}}
 </style>
@@ -135,7 +137,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap txt">
+  <div class="wrap txt intro">
+    <div>
     <h1>Hamza Abdirizak</h1>
     <p class="role">Business Systems Analyst. Business problems in, working systems out.</p>
     <p class="lead">I turn messy business requirements into clear specs, and I can build the solution too. Based in Cape Town, open to international roles.</p>
@@ -149,6 +152,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
         LinkedIn</a>
     </div>
+    </div>
+    <img class="face" src="images/hamza-abdirizak.jpg" width="400" height="400" alt="Hamza Abdirizak">
   </div>
   <svg class="scene" id="scene" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Table Mountain above Cape Town at dusk"></svg>
 </header>
